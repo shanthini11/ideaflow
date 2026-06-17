@@ -5,80 +5,111 @@ import axios from 'axios'
 const api = axios.create({ baseURL: 'http://localhost:8000/api' })
 
 const styles = `
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  .if-root { min-height: 100vh; font-family: 'DM Sans', sans-serif; background: #0d0d0f; color: #f0ede8; position: relative; overflow-x: hidden; }
-  .if-gradient { position: fixed; inset: 0; z-index: 0; background: radial-gradient(ellipse 80% 60% at 20% -10%, rgba(255,160,100,0.18) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 80% 10%, rgba(160,100,255,0.15) 0%, transparent 55%), radial-gradient(ellipse 50% 40% at 50% 100%, rgba(100,160,255,0.1) 0%, transparent 60%), #0d0d0f; pointer-events: none; }
-  .if-noise { position: fixed; inset: 0; z-index: 1; opacity: 0.035; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); pointer-events: none; }
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Abril+Fatface&family=DM+Sans:wght@300;400;500&display=swap');
+
+  .if-root { min-height: 100vh; font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); position: relative; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
+
+  .if-gradient-dark { position: fixed; inset: 0; z-index: 0; background: radial-gradient(ellipse 80% 60% at 20% -10%, rgba(255,160,100,0.15) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 80% 10%, rgba(160,100,255,0.12) 0%, transparent 55%), radial-gradient(ellipse 50% 40% at 50% 100%, rgba(100,160,255,0.08) 0%, transparent 60%); pointer-events: none; }
+
+  .if-gradient-light { position: fixed; inset: 0; z-index: 0; background: radial-gradient(ellipse 80% 60% at 20% -10%, rgba(255,160,100,0.08) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 80% 10%, rgba(160,100,255,0.06) 0%, transparent 55%); pointer-events: none; }
+
+  .if-noise { position: fixed; inset: 0; z-index: 1; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); pointer-events: none; }
+
   .if-content { position: relative; z-index: 2; }
-  .if-nav { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.06); backdrop-filter: blur(20px); position: sticky; top: 0; z-index: 10; background: rgba(13,13,15,0.6); }
-  .if-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-style: italic; letter-spacing: -0.5px; background: linear-gradient(135deg, #f0ede8, #c8a882); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-  .if-nav-btn { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 400; color: rgba(240,237,232,0.5); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 7px 18px; border-radius: 100px; cursor: pointer; transition: all 0.2s; }
-  .if-nav-btn:hover { color: #f0ede8; background: rgba(255,255,255,0.09); }
-  .if-hero { text-align: center; padding: 5rem 2rem 3rem; }
-  .if-eyebrow { display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: rgba(200,168,130,0.7); margin-bottom: 1.5rem; }
-  .if-headline { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 400; line-height: 1.1; letter-spacing: -1px; margin-bottom: 1rem; color: #f0ede8; }
+
+  .if-nav { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2.5rem; border-bottom: 1px solid var(--border); backdrop-filter: blur(20px); position: sticky; top: 0; z-index: 10; background: var(--nav-bg); }
+
+  .if-logo { font-family: 'Abril Fatface', serif; font-size: 1.5rem; letter-spacing: -0.5px; background: linear-gradient(135deg, #ffb07a, #c87aff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .if-nav-right { display: flex; align-items: center; gap: 10px; }
+
+  .if-theme-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border2); background: var(--bg2); color: var(--text2); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.2s; }
+  .if-theme-btn:hover { background: var(--bg3); color: var(--text); }
+
+  .if-nav-btn { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 400; color: var(--text2); background: var(--bg2); border: 1px solid var(--border); padding: 7px 18px; border-radius: 100px; cursor: pointer; transition: all 0.2s; }
+  .if-nav-btn:hover { color: var(--text); background: var(--bg3); }
+
+  .if-hero { text-align: center; padding: 5rem 4rem 3rem; }
+  .if-eyebrow { display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+
+  .if-headline { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 400; line-height: 1.1; letter-spacing: -1px; margin-bottom: 1rem; color: var(--text); }
   .if-headline em { font-style: italic; background: linear-gradient(135deg, #ffb07a, #c87aff, #7ab4ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-  .if-subline { font-size: 15px; font-weight: 300; color: rgba(240,237,232,0.4); letter-spacing: 0.3px; }
-  .if-recorder-wrap { max-width: 520px; margin: 2.5rem auto 0; padding: 0 1.5rem; }
-  .if-glass { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 2.5rem 2rem; backdrop-filter: blur(30px); box-shadow: 0 40px 80px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08); }
-  .if-loading { text-align: center; padding: 2rem; color: rgba(240,237,232,0.4); font-size: 14px; font-weight: 300; }
-  .if-spinner { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.1); border-top-color: #c87aff; animation: spin 0.8s linear infinite; margin: 10px auto 0; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .if-error { max-width: 520px; margin: 1rem auto; padding: 12px 18px; background: rgba(220,38,38,0.1); border: 1px solid rgba(220,38,38,0.2); border-radius: 12px; color: #fca5a5; font-size: 13px; text-align: center; }
-  .if-saved { text-align: center; font-size: 12px; color: rgba(134,239,172,0.7); margin-top: 0.75rem; letter-spacing: 0.5px; }
-  .if-cluster { max-width: 520px; margin: 1.5rem auto; padding: 1.5rem; background: rgba(160,100,255,0.08); border: 1px solid rgba(160,100,255,0.2); border-radius: 16px; }
-  .if-cluster h4 { font-size: 14px; font-weight: 500; color: #f0ede8; margin-bottom: 6px; }
-  .if-cluster p { font-size: 13px; color: rgba(240,237,232,0.5); line-height: 1.5; margin-bottom: 1rem; font-style: italic; }
-  .if-cluster-q { font-size: 13px; color: rgba(240,237,232,0.7); margin-bottom: 0.75rem; }
+
+  .if-subline { font-size: 15px; font-weight: 300; color: var(--text2); letter-spacing: 0.3px; }
+
+  .if-recorder-wrap { max-width: 600px; margin: 2.5rem auto 0; padding: 0 2rem; }
+  .if-glass { background: var(--bg2); border: 1px solid var(--border); border-radius: 24px; padding: 2.5rem 2rem; backdrop-filter: blur(30px); box-shadow: 0 40px 80px rgba(0,0,0,0.15); }
+
+  .if-loading { text-align: center; padding: 2rem; color: var(--text3); font-size: 14px; font-weight: 300; }
+  .if-spinner { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--border2); border-top-color: #c87aff; animation: spin 0.8s linear infinite; margin: 10px auto 0; }
+
+  .if-error { max-width: 520px; margin: 1rem auto; padding: 12px 18px; background: rgba(220,38,38,0.08); border: 1px solid rgba(220,38,38,0.2); border-radius: 12px; color: #fca5a5; font-size: 13px; text-align: center; }
+  .if-saved { text-align: center; font-size: 12px; color: #86efac; margin-top: 0.75rem; letter-spacing: 0.5px; opacity: 0.7; }
+
+  .if-cluster { max-width: 520px; margin: 1.5rem auto; padding: 1.5rem; background: var(--bg2); border: 1px solid rgba(200,122,255,0.2); border-radius: 16px; }
+  .if-cluster h4 { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 6px; font-family: 'Playfair Display', serif; }
+  .if-cluster p { font-size: 13px; color: var(--text2); line-height: 1.5; margin-bottom: 1rem; font-style: italic; }
+  .if-cluster-q { font-size: 13px; color: var(--text); margin-bottom: 0.75rem; font-style: normal !important; }
   .if-cluster-btns { display: flex; gap: 8px; }
-  .if-btn-primary { flex: 1; padding: 10px; background: linear-gradient(135deg, #c87aff, #7ab4ff); color: #fff; border: none; border-radius: 10px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: opacity 0.2s; }
-  .if-btn-primary:hover { opacity: 0.85; }
-  .if-btn-ghost { flex: 1; padding: 10px; background: rgba(255,255,255,0.04); color: rgba(240,237,232,0.5); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; font-size: 13px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
-  .if-output { max-width: 560px; margin: 2.5rem auto 4rem; padding: 0 1.5rem; }
-  .if-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; overflow: hidden; backdrop-filter: blur(20px); box-shadow: 0 30px 60px rgba(0,0,0,0.3); }
-  .if-card-header { padding: 1.5rem 1.75rem; border-bottom: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02); }
+  .if-btn-primary { flex: 1; padding: 10px; background: linear-gradient(135deg, #c87aff, #7ab4ff); color: #fff; border: none; border-radius: 10px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+  .if-btn-ghost { flex: 1; padding: 10px; background: var(--bg2); color: var(--text2); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+  .if-output { max-width: 680px; margin: 2.5rem auto 4rem; padding: 0 2rem; }
+  .if-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+  .if-card-header { padding: 1.5rem 1.75rem; border-bottom: 1px solid var(--border); }
   .if-card-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .if-type-pill { font-size: 10px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 12px; border-radius: 100px; background: rgba(200,122,255,0.15); color: #d4a0ff; border: 1px solid rgba(200,122,255,0.2); }
+
+  /* new editorial pill style */
+  .if-type-pill { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 4px 12px; border-radius: 100px; background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+
   .if-score { font-family: 'Playfair Display', serif; font-size: 15px; font-style: italic; }
-  .if-summary { font-size: 14px; color: rgba(240,237,232,0.7); line-height: 1.7; font-weight: 300; }
-  .if-tabs { display: flex; border-bottom: 1px solid rgba(255,255,255,0.06); overflow-x: auto; scrollbar-width: none; }
+  .if-summary { font-size: 14px; color: var(--text2); line-height: 1.7; font-weight: 300; }
+
+  .if-tabs { display: flex; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
   .if-tabs::-webkit-scrollbar { display: none; }
-  .if-tab { flex: 1; padding: 14px 8px; font-size: 11px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; border: none; cursor: pointer; white-space: nowrap; font-family: 'DM Sans', sans-serif; transition: all 0.2s; background: transparent; color: rgba(240,237,232,0.3); border-bottom: 2px solid transparent; position: relative; top: 1px; }
-  .if-tab.active { color: #f0ede8; border-bottom-color: #c87aff; }
+  .if-tab { flex: 1; padding: 14px 8px; font-size: 11px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; border: none; cursor: pointer; white-space: nowrap; font-family: 'DM Sans', sans-serif; transition: all 0.2s; background: transparent; color: var(--text3); border-bottom: 2px solid transparent; position: relative; top: 1px; }
+  .if-tab.active { color: var(--text); border-bottom-color: #c87aff; }
+
   .if-tab-content { padding: 1.5rem 1.75rem; }
-  .if-plan-item { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+
+  .if-plan-item { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border); }
   .if-plan-item:last-child { border-bottom: none; }
-  .if-plan-num { width: 22px; height: 22px; border-radius: 50%; background: rgba(200,122,255,0.12); border: 1px solid rgba(200,122,255,0.2); color: #d4a0ff; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .if-plan-text { font-size: 14px; color: rgba(240,237,232,0.8); line-height: 1.55; font-weight: 300; padding-top: 1px; }
-  .if-task-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; margin-bottom: 8px; }
-  .if-task-title { font-size: 13px; color: rgba(240,237,232,0.8); font-weight: 300; }
+  .if-plan-num { width: 22px; height: 22px; border-radius: 50%; background: transparent; border: 1px solid var(--accent); color: var(--accent); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .if-plan-text { font-size: 14px; color: var(--text2); line-height: 1.55; font-weight: 300; padding-top: 1px; }
+
+  .if-task-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
+  .if-task-title { font-size: 13px; color: var(--text); font-weight: 300; }
   .if-task-meta { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
-  .if-task-time { font-size: 11px; color: rgba(240,237,232,0.3); }
-  .if-priority { font-size: 10px; padding: 2px 8px; border-radius: 100px; font-weight: 500; }
-  .if-priority.high { background: rgba(255,100,100,0.12); color: #fca5a5; border: 1px solid rgba(255,100,100,0.2); }
-  .if-priority.medium { background: rgba(100,255,180,0.1); color: #86efac; border: 1px solid rgba(100,255,180,0.15); }
-  .if-priority.low { background: rgba(255,255,255,0.06); color: rgba(240,237,232,0.4); border: 1px solid rgba(255,255,255,0.08); }
-  .if-cal-item { padding: 10px 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; margin-bottom: 8px; }
-  .if-cal-title { font-size: 13px; font-weight: 500; color: rgba(240,237,232,0.85); margin-bottom: 4px; }
-  .if-cal-meta { font-size: 12px; color: rgba(240,237,232,0.35); margin-bottom: 10px; font-weight: 300; }
-  .if-gcal { font-size: 11px; padding: 5px 12px; background: rgba(66,133,244,0.15); color: #7ab4ff; border: 1px solid rgba(66,133,244,0.2); border-radius: 100px; text-decoration: none; font-weight: 500; }
-  .if-ics { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.1); border-radius: 10px; font-size: 12px; color: rgba(240,237,232,0.4); text-decoration: none; margin-top: 12px; font-weight: 300; }
-  .if-var-item { padding: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; margin-bottom: 8px; }
-  .if-var-title { font-size: 13px; font-weight: 500; color: rgba(240,237,232,0.85); margin-bottom: 4px; }
-  .if-var-desc { font-size: 13px; color: rgba(240,237,232,0.4); line-height: 1.5; font-weight: 300; }
+  .if-task-time { font-size: 11px; color: var(--text3); }
+
+  /* editorial priority — no background, just border */
+  .if-priority { font-size: 10px; padding: 2px 8px; border-radius: 100px; font-weight: 500; background: transparent; letter-spacing: 0.5px; }
+  .if-priority.high { color: #fca5a5; border: 1px solid rgba(255,100,100,0.4); }
+  .if-priority.medium { color: #86efac; border: 1px solid rgba(100,255,180,0.3); }
+  .if-priority.low { color: var(--text3); border: 1px solid var(--border2); }
+
+  .if-cal-item { padding: 12px 14px; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; }
+  .if-cal-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; font-family: 'Playfair Display', serif; font-style: italic; }
+  .if-cal-meta { font-size: 12px; color: var(--text3); margin-bottom: 10px; font-weight: 300; }
+  .if-gcal { font-size: 11px; padding: 5px 12px; background: transparent; color: #7ab4ff; border: 1px solid rgba(122,180,255,0.3); border-radius: 100px; text-decoration: none; font-weight: 500; letter-spacing: 0.3px; }
+  .if-ics { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; background: var(--bg2); border: 1px dashed var(--border2); border-radius: 10px; font-size: 12px; color: var(--text3); text-decoration: none; margin-top: 12px; font-weight: 300; }
+
+  .if-var-item { padding: 14px; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; }
+  .if-var-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; font-family: 'Playfair Display', serif; }
+  .if-var-desc { font-size: 13px; color: var(--text2); line-height: 1.5; font-weight: 300; }
+
   .if-detail-section { margin-bottom: 18px; }
-  .if-detail-label { font-size: 10px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(200,168,130,0.5); margin-bottom: 8px; }
-  .if-detail-text { font-size: 13px; color: rgba(240,237,232,0.7); line-height: 1.65; font-weight: 300; }
+  .if-detail-label { font-size: 10px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .if-detail-text { font-size: 13px; color: var(--text2); line-height: 1.65; font-weight: 300; }
   .if-detail-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .if-detail-list li { font-size: 13px; color: rgba(240,237,232,0.65); display: flex; gap: 8px; font-weight: 300; }
-  .if-detail-list li::before { content: '—'; color: rgba(200,168,130,0.4); flex-shrink: 0; }
-  .if-detail-obj-item { padding: 10px 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; margin-bottom: 6px; }
-  .if-detail-obj-key { font-size: 10px; color: rgba(240,237,232,0.3); text-transform: capitalize; margin-bottom: 2px; }
-  .if-detail-obj-val { font-size: 13px; color: rgba(240,237,232,0.7); line-height: 1.5; font-weight: 300; }
+  .if-detail-list li { font-size: 13px; color: var(--text2); display: flex; gap: 8px; font-weight: 300; }
+  .if-detail-list li::before { content: '—'; color: var(--accent); flex-shrink: 0; }
+  .if-detail-obj-item { padding: 10px 12px; background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; }
+  .if-detail-obj-key { font-size: 10px; color: var(--text3); text-transform: capitalize; margin-bottom: 2px; }
+  .if-detail-obj-val { font-size: 13px; color: var(--text2); line-height: 1.5; font-weight: 300; }
 `
 
-export default function Home() {
+export default function Home({ theme }) {
   const [output, setOutput] = useState(null)
   const [loading, setLoading] = useState(false)
   const [loadingMsg, setLoadingMsg] = useState('')
@@ -89,13 +120,13 @@ export default function Home() {
   const [pendingTranscript, setPendingTranscript] = useState(null)
   const [audioUrl, setAudioUrl] = useState(null)
 
-  const handleTranscript = async (text) => {
+  const handleTranscript = async (text, capturedAudioUrl) => {
     setLoading(true)
     setError(null)
     setSaved(false)
     setRelatedIdea(null)
     setOutput(null)
-    setAudioUrl(null)
+    setAudioUrl(capturedAudioUrl || null)
 
     try {
       setLoadingMsg('Detecting idea type...')
@@ -113,7 +144,7 @@ export default function Home() {
         setRelatedIdea(data.related_idea)
         setOutput(data)
       } else {
-        await saveIdea(text, data, null)
+        await saveIdea(text, data, null, capturedAudioUrl)
         setOutput(data)
       }
     } catch (e) {
@@ -125,7 +156,10 @@ export default function Home() {
     }
   }
 
-  const saveIdea = async (text, data, parentId) => {
+  const saveIdea = async (text, data, parentId, directAudioUrl) => {
+    const finalAudioUrl = directAudioUrl || audioUrl || null
+    console.log('Saving with audio_url:', finalAudioUrl)
+
     const res = await api.post('/ideas', {
       transcript: text,
       idea_type: data.idea_type,
@@ -140,7 +174,7 @@ export default function Home() {
       calendar_events: data.calendar_events,
       summary: data.summary,
       parent_idea_id: parentId || null,
-      audio_url: audioUrl || null,
+      audio_url: finalAudioUrl,
     })
 
     setOutput(prev => ({ ...prev, id: res.data.id }))
@@ -148,9 +182,7 @@ export default function Home() {
     if (parentId) {
       try {
         const threadRes = await api.post('/thread-summary', { ideas: [{ transcript: text }] })
-        await api.patch(`/ideas/${parentId}/thread-summary`, {
-          thread_summary: threadRes.data.thread_summary
-        })
+        await api.patch(`/ideas/${parentId}/thread-summary`, { thread_summary: threadRes.data.thread_summary })
       } catch (e) { console.error('Thread summary failed', e) }
     }
 
@@ -158,31 +190,45 @@ export default function Home() {
     setRelatedIdea(null)
   }
 
-  const handleMerge = async () => {
-    await saveIdea(pendingTranscript, pendingData, relatedIdea.id)
-  }
+  const handleMerge = async () => { await saveIdea(pendingTranscript, pendingData, relatedIdea.id, audioUrl) }
+  const handleKeepSeparate = async () => { await saveIdea(pendingTranscript, pendingData, null, audioUrl) }
 
-  const handleKeepSeparate = async () => {
-    await saveIdea(pendingTranscript, pendingData, null)
-  }
+  const isDark = theme === 'dark'
 
   return (
     <>
       <style>{styles}</style>
       <div className="if-root">
-        <div className="if-gradient" />
+        <div className={isDark ? 'if-gradient-dark' : 'if-gradient-light'} />
         <div className="if-noise" />
         <div className="if-content">
 
           <nav className="if-nav">
-            <span className="if-logo">ideaflow</span>
-            <button className="if-nav-btn" onClick={() => window.navigateTo('/library')}>
-              My ideas →
-            </button>
-          </nav>
+  <span className="if-logo">ideaflow</span>
+  <div className="if-nav-right">
+    <button className="if-theme-btn" onClick={() => window.toggleTheme()}>
+      {isDark ? '☀️' : '🌙'}
+    </button>
+    <button className="if-nav-btn" onClick={() => window.navigateTo('/library')}>
+      My ideas →
+    </button>
+    {user && (
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        {user.user_metadata?.avatar_url && (
+          <img src={user.user_metadata.avatar_url} alt="avatar"
+            style={{ width: 32, height: 32, borderRadius: '50%', border: '1px solid rgba(255,255,255,0.15)' }} />
+        )}
+        <button onClick={() => window.signOut()}
+          style={{ fontSize: 12, color: 'rgba(240,237,232,0.35)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'DM Sans, sans-serif' }}>
+          Sign out
+        </button>
+      </div>
+    )}
+  </div>
+</nav>
 
           <div className="if-hero">
-            <span className="if-eyebrow">Voice → Structure → Action</span>
+            <span className="if-eyebrow">Voice · Structure · Action</span>
             <h1 className="if-headline">
               Your ideas,<br /><em>finally realized.</em>
             </h1>
@@ -191,11 +237,7 @@ export default function Home() {
 
           <div className="if-recorder-wrap">
             <div className="if-glass">
-              <Recorder
-                onTranscript={handleTranscript}
-                onAudioUrl={setAudioUrl}
-                dark={true}
-              />
+              <Recorder onTranscript={handleTranscript} dark={isDark} />
             </div>
           </div>
 
@@ -214,18 +256,13 @@ export default function Home() {
               <p>"{relatedIdea.summary?.slice(0, 120)}..."</p>
               <p className="if-cluster-q">Add this memo to that idea's thread?</p>
               <div className="if-cluster-btns">
-                <button className="if-btn-primary" onClick={handleMerge}>
-                  Yes, add to thread
-                </button>
-                <button className="if-btn-ghost" onClick={handleKeepSeparate}>
-                  No, keep separate
-                </button>
+                <button className="if-btn-primary" onClick={handleMerge}>Yes, add to thread</button>
+                <button className="if-btn-ghost" onClick={handleKeepSeparate}>No, keep separate</button>
               </div>
             </div>
           )}
 
           {saved && <p className="if-saved">✦ saved to your library</p>}
-
           {output && !loading && <IdeaOutput data={output} />}
 
         </div>
@@ -253,15 +290,11 @@ function IdeaOutput({ data }) {
 
         <div className="if-tabs">
           {tabs.map(t => (
-            <button key={t} className={`if-tab ${tab === t ? 'active' : ''}`}
-              onClick={() => setTab(t)}>
-              {t}
-            </button>
+            <button key={t} className={`if-tab ${tab === t ? 'active' : ''}`} onClick={() => setTab(t)}>{t}</button>
           ))}
         </div>
 
         <div className="if-tab-content">
-
           {tab === 'plan' && (
             <div>
               {data.plan?.map((step, i) => (
@@ -295,9 +328,7 @@ function IdeaOutput({ data }) {
                 <div key={i} className="if-cal-item">
                   <div className="if-cal-title">{ev.title}</div>
                   <div className="if-cal-meta">{ev.duration_min} min · best in the {ev.ideal_time}</div>
-                  <a href={calendarLink(ev)} target="_blank" rel="noreferrer" className="if-gcal">
-                    Google Calendar
-                  </a>
+                  <a href={calendarLink(ev)} target="_blank" rel="noreferrer" className="if-gcal">+ Google Calendar</a>
                 </div>
               ))}
               {data.id && (
@@ -318,7 +349,6 @@ function IdeaOutput({ data }) {
               ))}
             </div>
           )}
-
         </div>
       </div>
     </div>
@@ -378,9 +408,7 @@ function DetailsTab({ data }) {
           <div key={key} className="if-detail-section">
             <div className="if-detail-label">{label}</div>
             {isList && Array.isArray(val) ? (
-              <ul className="if-detail-list">
-                {val.map((item, i) => <li key={i}>{item}</li>)}
-              </ul>
+              <ul className="if-detail-list">{val.map((item, i) => <li key={i}>{item}</li>)}</ul>
             ) : isObj && typeof val === 'object' ? (
               <div>
                 {Object.entries(val).map(([k, v]) => (
@@ -399,9 +427,7 @@ function DetailsTab({ data }) {
       {data.resources && (
         <div className="if-detail-section">
           <div className="if-detail-label">Resources</div>
-          <ul className="if-detail-list">
-            {data.resources.map((r, i) => <li key={i}>{r}</li>)}
-          </ul>
+          <ul className="if-detail-list">{data.resources.map((r, i) => <li key={i}>{r}</li>)}</ul>
         </div>
       )}
     </div>
@@ -412,7 +438,6 @@ function calendarLink(ev) {
   const title = encodeURIComponent(ev.title)
   const now = new Date()
   const start = now.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'
-  const end = new Date(now.getTime() + (ev.duration_min || 60) * 60000)
-    .toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'
+  const end = new Date(now.getTime() + (ev.duration_min || 60) * 60000).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}`
 }
